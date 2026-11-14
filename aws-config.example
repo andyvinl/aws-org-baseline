@@ -1,0 +1,44 @@
+# Merge into ~/.aws/config on the Mint box (and the M1 for academic profiles only).
+# Profile naming: <account>-<permission-set>. Replace IDs after `orgctl.py apply`.
+
+[sso-session org]
+sso_start_url = https://d-XXXXXXXXXX.awsapps.com/start
+sso_region = us-east-1
+sso_registration_scopes = sso:account:access
+
+[profile mgmt-admin]
+sso_session = org
+sso_account_id = 111111111111
+sso_role_name = OrgAdmin
+region = us-east-1
+
+[profile security-admin]
+sso_session = org
+sso_account_id = 222222222222
+sso_role_name = OrgAdmin
+region = us-east-1
+
+[profile portfolio-deploy]
+sso_session = org
+sso_account_id = 333333333333
+sso_role_name = WebDeploy
+region = us-east-1
+
+[profile client-a-deploy]
+sso_session = org
+sso_account_id = 444444444444
+sso_role_name = WebDeploy
+region = us-east-1
+
+# Uncomment when the academic accounts flip from planned -> active
+# [profile coursework-dev]
+# sso_session = org
+# sso_account_id = 555555555555
+# sso_role_name = Developer
+# region = us-east-2
+#
+# [profile homelab-dev]
+# sso_session = org
+# sso_account_id = 666666666666
+# sso_role_name = Developer
+# region = us-east-2

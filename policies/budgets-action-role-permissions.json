@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AttachDetachFreezeScpOnly",
+      "Effect": "Allow",
+      "Action": ["organizations:AttachPolicy", "organizations:DetachPolicy"],
+      "Resource": [
+        "arn:aws:organizations::${MGMT_ACCOUNT_ID}:policy/*/service_control_policy/${FREEZE_POLICY_ID}",
+        "arn:aws:organizations::${MGMT_ACCOUNT_ID}:account/*/*"
+      ]
+    },
+    {
+      "Sid": "ReadOrg",
+      "Effect": "Allow",
+      "Action": ["organizations:DescribePolicy", "organizations:ListTargetsForPolicy", "organizations:DescribeAccount"],
+      "Resource": "*"
+    }
+  ]
+}

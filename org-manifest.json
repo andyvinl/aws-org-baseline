@@ -1,0 +1,84 @@
+{
+  "_notes": [
+    "Management (root) account: the account you run orgctl from, so it is not listed under accounts. Keep it to billing + IAM Identity Center only.",
+    "status: 'active' = orgctl creates/manages the account now; 'planned' = OU + SCPs exist, account is NOT created until you flip it to active.",
+    "account_id: set this for accounts that already exist so orgctl adopts them instead of creating duplicates.",
+    "email_pattern: root email for NEW accounts. Plus-addressing gives each account a unique root email that still lands in one inbox, e.g. you+client-a@example.com.",
+    "budget_usd: monthly USD. Academic accounts are strict: orgctl attaches the spend-freeze SCP automatically at 100% of budget. Production/Security accounts are alert-only (never auto-lock a client's live site).",
+    "Transfer OU: intentionally empty. orgctl handover <account> moves a Production account here for offboarding."
+  ],
+  "alert_email": "you@example.com",
+  "email_pattern": "you+{name}@example.com",
+  "baseline_scps": [
+    "org-baseline"
+  ],
+  "ous": {
+    "Security": {
+      "baseline": true,
+      "scps": []
+    },
+    "Production": {
+      "baseline": true,
+      "scps": [
+        "production-baseline"
+      ]
+    },
+    "Academic": {
+      "baseline": true,
+      "scps": [
+        "academic-cost-guard"
+      ]
+    },
+    "Transfer": {
+      "baseline": false,
+      "scps": []
+    }
+  },
+  "accounts": [
+    {
+      "name": "security-tooling",
+      "ou": "Security",
+      "status": "active",
+      "budget_usd": 5,
+      "purpose": "Delegated admin: IAM Identity Center, GuardDuty, Access Analyzer, org CloudTrail bucket"
+    },
+    {
+      "name": "client-websites",
+      "ou": "Production",
+      "status": "planned",
+      "budget_usd": 15,
+      "purpose": "Existing account (invited): client portfolio sites. Keep 'planned' until SSO access + S3 origin check are done, then flip to 'active' to move it into Production.",
+      "account_id": "111111111111"
+    },
+    {
+      "name": "client-a",
+      "ou": "Production",
+      "status": "active",
+      "budget_usd": 25,
+      "purpose": "Freelance client: e-commerce site + S3 video",
+      "account_id": ""
+    },
+    {
+      "name": "portfolio-site",
+      "ou": "Production",
+      "status": "planned",
+      "budget_usd": 10,
+      "purpose": "Future: a client portfolio site in its own account",
+      "account_id": ""
+    },
+    {
+      "name": "depaul-projects",
+      "ou": "Academic",
+      "status": "active",
+      "budget_usd": 10,
+      "purpose": "DePaul University coursework: DB projects, Scrum board"
+    },
+    {
+      "name": "wazuh-homelab",
+      "ou": "Academic",
+      "status": "active",
+      "budget_usd": 15,
+      "purpose": "Homelab: log sources/ingest for local Wazuh SIEM + LLM labs"
+    }
+  ]
+}

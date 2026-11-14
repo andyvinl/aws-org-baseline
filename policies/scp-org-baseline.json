@@ -1,0 +1,61 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyMemberRootUser",
+      "Effect": "Deny",
+      "Action": "*",
+      "Resource": "*",
+      "Condition": { "ArnLike": { "aws:PrincipalArn": "arn:aws:iam::*:root" } }
+    },
+    {
+      "Sid": "DenyLeaveOrganization",
+      "Effect": "Deny",
+      "Action": "organizations:LeaveOrganization",
+      "Resource": "*"
+    },
+    {
+      "Sid": "ProtectOrgAccessRole",
+      "Effect": "Deny",
+      "Action": [
+        "iam:AttachRolePolicy", "iam:DeleteRole", "iam:DeleteRolePolicy", "iam:DetachRolePolicy",
+        "iam:PutRolePolicy", "iam:UpdateAssumeRolePolicy", "iam:UpdateRole"
+      ],
+      "Resource": "arn:aws:iam::*:role/OrganizationAccountAccessRole",
+      "Condition": { "ArnNotLike": { "aws:PrincipalArn": "arn:aws:iam::*:role/OrganizationAccountAccessRole" } }
+    },
+    {
+      "Sid": "ProtectSecurityServices",
+      "Effect": "Deny",
+      "Action": [
+        "cloudtrail:StopLogging", "cloudtrail:DeleteTrail", "cloudtrail:UpdateTrail", "cloudtrail:PutEventSelectors",
+        "guardduty:DeleteDetector", "guardduty:UpdateDetector", "guardduty:DisassociateFromAdministratorAccount",
+        "config:StopConfigurationRecorder", "config:DeleteConfigurationRecorder", "config:DeleteDeliveryChannel",
+        "access-analyzer:DeleteAnalyzer"
+      ],
+      "Resource": "*",
+      "Condition": { "ArnNotLike": { "aws:PrincipalArn": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*AWSReservedSSO_OrgAdmin_*" } }
+    },
+    {
+      "Sid": "DenyCostlyCommitments",
+      "Effect": "Deny",
+      "Action": [
+        "shield:CreateSubscription", "ec2:PurchaseReservedInstancesOffering", "ec2:PurchaseHostReservation",
+        "rds:PurchaseReservedDBInstancesOffering", "savingsplans:CreateSavingsPlan"
+      ],
+      "Resource": "*",
+      "Condition": { "ArnNotLike": { "aws:PrincipalArn": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*AWSReservedSSO_OrgAdmin_*" } }
+    },
+    {
+      "Sid": "RegionAllowlist",
+      "Effect": "Deny",
+      "NotAction": [
+        "iam:*", "organizations:*", "account:*", "sts:*", "sso:*", "sso-directory:*", "identitystore:*",
+        "route53:*", "route53domains:*", "cloudfront:*", "waf:*", "shield:*", "globalaccelerator:*",
+        "budgets:*", "ce:*", "cur:*", "billing:*", "health:*", "support:*", "trustedadvisor:*", "pricing:*"
+      ],
+      "Resource": "*",
+      "Condition": { "StringNotEquals": { "aws:RequestedRegion": ["us-east-1", "us-east-2"] } }
+    }
+  ]
+}

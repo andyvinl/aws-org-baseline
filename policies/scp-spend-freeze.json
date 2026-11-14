@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "FreezeNewSpend",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:RunInstances", "ec2:StartInstances", "ec2:CreateVolume", "ec2:CreateNatGateway", "ec2:AllocateAddress",
+        "rds:Create*", "rds:StartDBInstance", "rds:StartDBCluster", "rds:RestoreDB*",
+        "lambda:CreateFunction", "lambda:UpdateFunctionCode", "lambda:PutProvisionedConcurrencyConfig",
+        "ecs:CreateService", "ecs:RunTask", "ecs:UpdateService", "eks:Create*",
+        "elasticloadbalancing:Create*", "dynamodb:CreateTable", "dynamodb:UpdateTable",
+        "s3:CreateBucket", "s3:PutObject",
+        "sagemaker:Create*", "bedrock:InvokeModel*", "bedrock:Create*",
+        "cloudformation:CreateStack", "cloudformation:UpdateStack", "cloudformation:ExecuteChangeSet"
+      ],
+      "Resource": "*",
+      "Condition": { "ArnNotLike": { "aws:PrincipalArn": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*AWSReservedSSO_OrgAdmin_*" } }
+    }
+  ]
+}

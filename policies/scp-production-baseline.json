@@ -1,0 +1,46 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "NoLongLivedIAMUserKeys",
+      "Effect": "Deny",
+      "Action": ["iam:CreateUser", "iam:CreateAccessKey", "iam:CreateLoginProfile"],
+      "Resource": "*",
+      "Condition": { "ArnNotLike": { "aws:PrincipalArn": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*AWSReservedSSO_OrgAdmin_*" } }
+    },
+    {
+      "Sid": "KeepS3AccountPublicAccessBlock",
+      "Effect": "Deny",
+      "Action": ["s3:PutAccountPublicAccessBlock", "s3:DeleteAccountPublicAccessBlock"],
+      "Resource": "*",
+      "Condition": { "ArnNotLike": { "aws:PrincipalArn": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*AWSReservedSSO_OrgAdmin_*" } }
+    },
+    {
+      "Sid": "KeepEbsDefaultEncryption",
+      "Effect": "Deny",
+      "Action": ["ec2:DisableEbsEncryptionByDefault"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyUnencryptedRDS",
+      "Effect": "Deny",
+      "Action": ["rds:CreateDBInstance", "rds:CreateDBCluster"],
+      "Resource": "*",
+      "Condition": { "Bool": { "rds:StorageEncrypted": "false" } }
+    },
+    {
+      "Sid": "DenyGPUandLargeCompute",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:*:*:instance/*",
+      "Condition": { "StringLike": { "ec2:InstanceType": ["p*", "g*", "inf*", "trn*", "dl*", "f*", "vt*", "*.metal*", "*.8xlarge", "*.12xlarge", "*.16xlarge", "*.24xlarge", "*.32xlarge", "*.48xlarge"] } }
+    },
+    {
+      "Sid": "ProtectKMSKeys",
+      "Effect": "Deny",
+      "Action": ["kms:ScheduleKeyDeletion", "kms:DisableKey"],
+      "Resource": "*",
+      "Condition": { "ArnNotLike": { "aws:PrincipalArn": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*AWSReservedSSO_OrgAdmin_*" } }
+    }
+  ]
+}
