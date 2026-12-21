@@ -1,6 +1,8 @@
 # aws-org-baseline
 
-Reconciles AWS Organizations against `org-manifest.json`. Idempotent; `plan` is a dry run.
+I use this to run my AWS accounts as one organization. My portfolio, client sites, school projects and homelab each get their own account, with guardrails so a lab can't run up a surprise bill or touch a client's live site.
+
+One file, `org-manifest.json`, describes how everything should look, and `orgctl.py` makes AWS match it. It's safe to run as many times as you want, and `plan` shows what would change without changing anything.
 
 ```
 Root
